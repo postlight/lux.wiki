@@ -2,3 +2,4 @@ please-name-me (working title) is a MVC style framework for building highly perf
 
 Below you will find a list of links to help get you started building your first application with please-name-me.
 
+* [Getting Started](https://github.com/postlight/node-framework/wiki/Getting-Started)
