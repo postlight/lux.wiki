@@ -3,13 +3,13 @@ Serializers are how you declare attributes and relationships to include in serve
 To create a serializer, use the generate command.
 
 ```bash
-fw generate serializer user
+lux generate serializer user
 ```
 
 After running the command above you should now have a model with the name you provided in the `./app/serializers` directory.
 
 ```javascript
-import { Serializer } from 'framework';
+import { Serializer } from 'lux-framework';
 
 class UsersSerializer extends Serializer {
 
