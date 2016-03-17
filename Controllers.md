@@ -7,7 +7,7 @@ lux generate controller user
 After running the command above you should now have a controller with the name you provided in the `./app/controllers` directory.
 
 ```javascript
-import { Controller, action } from 'framework';
+import { Controller, action } from 'lux-framework';
 
 class UsersController extends Controller {
 
