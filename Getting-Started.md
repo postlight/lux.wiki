@@ -1,7 +1,7 @@
 ### Installation
 
 ```bash
-npm install -g @zacharygolba/framework
+npm install -g lux-framework
 ```
 
 ### Creating Your First Project
@@ -9,7 +9,7 @@ npm install -g @zacharygolba/framework
 Use the `new` command to create your first project.
 
 ```bash
-fw new <app-name>
+lux new <app-name>
 ```
 
 ### Running
@@ -18,5 +18,5 @@ To run your application use the `serve` command.
 
 ```bash
 cd <app-name>
-fw serve
+lux serve
 ```
