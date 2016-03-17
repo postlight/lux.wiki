@@ -1,7 +1,7 @@
 To create a controller, use the generate command.
 
 ```bash
-fw generate controller user
+lux generate controller user
 ```
 
 After running the command above you should now have a controller with the name you provided in the `./app/controllers` directory.
