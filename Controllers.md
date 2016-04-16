@@ -94,6 +94,70 @@ class UsersController extends Controller {
 If you return false it will result in a `401` unauthorized response.
 
 
+#### Pagination
+
+Pagination is enabled by default for the Controller's `index` action.
+
+To retrieve a given page, use the `page={number}` query param.
+
+**Example:** `/posts?page=2`.
+
+To limit results to a certain size per page, use the `limit={number}` query param.
+
+**Example:** `/posts?page=2&limit=5`.
+
+
+##### Default & Max Per Page
+
+Currently to implement a default or max per page (`limit`) value, you have to write a middleware function. Before `0.0.1` stable is released there will be a value you can declare on your Controller such as `maxPerPage = 50;` and `defaultPerPage = 10;`
+
+
+#### Sorting
+
+By default, sorting is enabled on the Controller's `index` route with ALL of your Controller's Model's attributes.
+
+The default sort attribute for a Lux Controller when referenced on the server is `createdAt` and `created-at` respectively on the client.
+
+To sort a Controller's response, use the `sort` query param.
+
+**Example:** `/posts?sort=name`
+
+To sort in descending order, prefix the sort attribute with `-`.
+
+**Example:** `/posts?sort=-name`
+
+To explicitly define what you can and can't sort by, declare the attributes in an array of strings as the Controller's `sort` property.
+
+```javascript
+class PostsController extends Controller {
+  sort = [
+    'name',
+    'createdAt',
+    'updatedAt'
+  ];
+}
+```
+
+
+#### Filtering
+
+By default, filtering is enabled on the Controller's `index` route with ALL of your Controller's Model's attributes.
+
+To filter a Controller's response, use the `filter` query param.
+
+**Example:** `/tasks?filter[completed]=true`
+
+To explicitly define what you can and can't filter by, declare the attributes in an array of strings as the Controller's `filter` property.
+
+```javascript
+class TasksController extends Controller {
+  filter = [
+    'completed'
+  ];
+}
+```
+
+
 #### Parameter Sanitization
 
 For security, parameters passed to controller actions must have their key whitelisted in the array assigned to the class property `params`.
