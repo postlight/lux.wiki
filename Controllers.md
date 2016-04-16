@@ -57,6 +57,9 @@ class UsersController extends Controller {
 }
 ```
 
+*Note:* Do not use arrow functions for middleware added to `beforeAction`. These middleware functions are called with the context of the Controller. Using an arrow function will override the `this` context to be the array containing the middleware rather than the controller itself.
+
+
 Wan't to use or create a custom middleware library?
 
 Great!
