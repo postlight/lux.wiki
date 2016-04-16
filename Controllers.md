@@ -107,3 +107,46 @@ class UsersController extends Controller {
   ];
 }
 ```
+
+
+#### Overriding Built-In Actions
+
+Built-In actions bring a bit of magic that make Lux favor middleware functions and model hooks rather than overriding a built-in action. To keep SQL queries concise and fast, requests made to any built-in action will only `SELECT` attributes and relationships defined in the Serializer relative to the Controller.
+
+**Examples**
+
+You want to apply a custom filter to all requests to a Controller's `index` route.
+
+```javascript
+class PostsController extends Controller {
+  beforeAction = [
+    async function (req, res) {
+      const { method, url: { pathname } } = req;
+      
+      if (method === 'GET' && pathname === '/notifications') {
+        Object.assign(req.params.filter, {
+          isPublic: true
+        });
+      }
+    }
+  ];
+}
+```
+
+You want to disable the `destroy` action but still want to use `resource` to define your Controller's routes.
+
+```javascript
+class PostsController extends Controller {
+  beforeAction = [
+    async function (req, res) {
+      const { method } = req;
+
+      if (method === 'DELETE') {
+        return false;
+      }
+    }
+  ];
+}
+```
+
+If you still want to override a built-in action you are free to do so but it is considered an anti-pattern.
