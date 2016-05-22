@@ -9,3 +9,9 @@ Lux is a MVC style framework for building highly performant, large scale JSON AP
 * [Defining Routes](https://github.com/postlight/lux/wiki/Defining-Routes)
 * [Tests](https://github.com/postlight/lux/wiki/Tests)
 * [CLI](https://github.com/postlight/lux/wiki/CLI)
+
+--
+
+**Note:**
+
+These guides are in need of updates as some APIs have changed. In the mean time if you need a reference check out an [example](https://github.com/postlight/lux/tree/master/examples) or if you have a question ask in our [Gitter](https://gitter.im/postlight/lux) room.
